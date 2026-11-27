@@ -30,13 +30,14 @@ const App = () => {
 
   return (
     <>
-      <div className="flex justify-center items-center w-full min-h-screen">
-        <div className="flex flex-col justify-center items-center p-6 bg-amber-600/40 rounded-md">
+      <div className="flex justify-center items-center w-full min-h-screen bg-pink-50">
+        <div className="flex flex-col justify-center items-center px-14 py-8 bg-amber-50 rounded-md">
 
-          <div className="flex flex-col text-xl">
+          <p className="text-2xl font-bold py-4">Password Generator</p>
+          <div className="flex flex-col text-base">
             <input
               type="number"
-              className="bg-amber-50 m-2 p-2 rounded-md"
+              className="bg-amber-50 m-2 p-2 rounded-md border border-gray-500/30"
               placeholder="8"
               value={item}
               onChange={(i) => addItem(i.target.value)}
@@ -44,19 +45,19 @@ const App = () => {
 
             <input
               type="text"
-              className="bg-amber-50 m-2 p-2 rounded-md"
+              className="bg-amber-50 m-2 p-2 rounded-md border border-gray-500/30"
               placeholder="Generate password"
               value={password}
               readOnly
             />
           </div>
 
-          <div className="flex flex-row text-xl">
+          <div className="flex flex-row text-base">
             <button
               onClick={generatePassword}
               className="p-2 m-2 bg-gray-800 text-white rounded-md hover:bg-gray-900"
             >
-              Generate
+              Generate Password
             </button>
 
             <button
