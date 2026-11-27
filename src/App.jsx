@@ -88,7 +88,7 @@ const App = () => {
     }
 
     setPassword(newPassword);
-    toast.success('Password Generated!', {
+    toast.success('Password Generated Success!', {
       position: "top-right",
       autoClose: 5000,
       hideProgressBar: false,
@@ -123,7 +123,7 @@ const App = () => {
   return (
     <>
       <div className="flex justify-center items-center w-full min-h-screen bg-pink-50">
-        <div className="flex flex-col justify-center items-center px-14 py-8 bg-amber-50 rounded-md">
+        <div className="flex flex-col justify-center items-center px-14 py-8 bg-amber-50 rounded-md shadow-md">
 
           <p className="text-2xl font-bold py-4">Password Generator</p>
 
@@ -164,7 +164,7 @@ const App = () => {
           <div className="flex flex-col text-base">
             <input
               type="number"
-              className="bg-amber-50 m-2 p-2 rounded-md border border-gray-500/30"
+              className="bg-white m-2 p-2 rounded-md border border-gray-500/30 shadow-sm"
               placeholder="8"
               value={item}
               onChange={(i) => addItem(i.target.value)}
@@ -172,7 +172,7 @@ const App = () => {
 
             <input
               type="text"
-              className="bg-amber-50 m-2 p-2 rounded-md border border-gray-500/30"
+              className="bg-white m-2 p-2 rounded-md border border-gray-500/30 shadow-sm"
               placeholder="Generate password"
               value={password}
               readOnly
@@ -182,14 +182,14 @@ const App = () => {
           <div className="flex flex-row text-base">
             <button
               onClick={generatePassword}
-              className="p-2 m-2 bg-gray-800 text-white rounded-md hover:bg-gray-900"
+              className="p-2 m-2 bg-gray-800 text-white rounded-md shadow-md hover:bg-gray-900"
             >
               Generate Password
             </button>
 
             <button
               onClick={copyPassword}
-              className="p-2 m-2 bg-emerald-700 text-white rounded-md hover:bg-emerald-800"
+              className="p-2 m-2 bg-emerald-700 text-white rounded-md shadow-md hover:bg-emerald-800"
             >
               Copy
             </button>
