@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { toast,Bounce } from "react-toastify";
 
 const App = () => {
   const [ password, setPassword ] = useState("");
@@ -18,15 +19,26 @@ const App = () => {
     }
 
     setPassword(newPassword);
-  }
+  };
 
   const addItem = (i)=>{
     setItem(i);
-  }
+  };
 
   const copyPassword = () => {
     navigator.clipboard.writeText(password);
-  }
+    toast.success('Copied!', {
+      position: "top-right",
+      autoClose: 5000,
+      hideProgressBar: false,
+      closeOnClick: false,
+      pauseOnHover: true,
+      draggable: true,
+      progress: undefined,
+      theme: "light",
+      transition: Bounce,
+    });
+  };
 
   return (
     <>
@@ -72,6 +84,6 @@ const App = () => {
       </div>
     </>
   )
-}
+};
 
 export default App;
