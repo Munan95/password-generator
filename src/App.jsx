@@ -190,17 +190,17 @@ const App = () => {
             </div>
           </div>
 
-          <div className="flex flex-row text-base">
+          <div className="flex flex-row gap-4 text-base">
             <button
               onClick={generatePassword}
-              className="p-2 m-2 bg-gray-800 text-white rounded-md shadow-md hover:bg-gray-900"
+              className="px-4 py-2 my-2 bg-gray-800 text-white rounded-md shadow-md hover:bg-gray-900"
             >
               Generate Password
             </button>
 
             <button
               onClick={copyPassword}
-              className="p-2 m-2 bg-emerald-700 text-white rounded-md shadow-md hover:bg-emerald-800"
+              className="px-4 py-2 my-2 bg-emerald-700 text-white rounded-md shadow-md hover:bg-emerald-800"
             >
               Copy
             </button>
