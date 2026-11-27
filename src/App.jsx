@@ -24,33 +24,48 @@ const App = () => {
     setItem(i);
   }
 
+  const copyPassword = () => {
+    navigator.clipboard.writeText(password);
+  }
+
   return (
     <>
       <div className="flex justify-center items-center w-full min-h-screen">
         <div className="flex flex-col justify-center items-center p-6 bg-amber-600/40 rounded-md">
 
-          <input
-            type="number"
-            className="bg-amber-50 m-2"
-            placeholder="8"
-            value={item}
-            onChange={(i) => addItem(i.target.value)}
-          />
+          <div className="flex flex-col text-xl">
+            <input
+              type="number"
+              className="bg-amber-50 m-2 p-2 rounded-md"
+              placeholder="8"
+              value={item}
+              onChange={(i) => addItem(i.target.value)}
+            />
 
-          <input
-            type="text"
-            className="bg-amber-50 m-2"
-            placeholder="Generate password"
-            value={password} 
-            readOnly
-          />
+            <input
+              type="text"
+              className="bg-amber-50 m-2 p-2 rounded-md"
+              placeholder="Generate password"
+              value={password}
+              readOnly
+            />
+          </div>
 
-          <button
-            onClick={generatePassword}
-            className="p-2 m-2 bg-amber-800 text-white rounded-md hover:bg-amber-900"
-          >
-            Generate
-          </button>
+          <div className="flex flex-row text-xl">
+            <button
+              onClick={generatePassword}
+              className="p-2 m-2 bg-gray-800 text-white rounded-md hover:bg-gray-900"
+            >
+              Generate
+            </button>
+
+            <button
+              onClick={copyPassword}
+              className="p-2 m-2 bg-green-700 text-white rounded-md hover:bg-green-800"
+            >
+              Copy
+            </button>
+          </div>
 
         </div>
       </div>
