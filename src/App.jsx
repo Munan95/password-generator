@@ -1,15 +1,57 @@
 import { useState } from "react";
 import { toast, Bounce } from "react-toastify";
 
+const Checkbox = ({ label, onChange }) => {
+  const [isChecked, setIsChecked] = useState(true);
+
+  const handleChange = (e) => {
+    const checked = e.target.checked;
+
+    setIsChecked(checked);
+    onChange(checked);
+  };
+
+  return (
+    <div className="checkbox-wrapper">
+      <label>
+        <input
+          type="checkbox"
+          checked={isChecked}
+          onChange={handleChange}
+        />
+        <span>{label}</span>
+      </label>
+    </div>
+  );
+};
+
 const App = () => {
   const [password, setPassword] = useState("");
   const [item, setItem] = useState(6);
+  const [isUppercase, setIsUppercase] = useState(true);
+  const [isLowercase, setIsLowercase] = useState(true);
+  const [isNumbers, setIsNumbers] = useState(true);
+  const [isSymbols, setIsSymbols] = useState(true);
 
   const generatePassword = () => {
 
-    let charecters = "qwertyuiopasdfghjklzxcvbnmQWERTYUIOPASDFGHJKLZXCVBNM";
-    charecters = charecters + "1234567890";
-    charecters = charecters + "!@#$%^&*(){}[];'/><,.";
+    let charecters = "";
+
+    if (isLowercase) {
+      charecters += "abcdefghijklmnopqrstuvwxyz";
+    }
+
+    if (isUppercase) {
+      charecters += "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    }
+
+    if (isNumbers) {
+      charecters += "0123456789";
+    }
+
+    if (isSymbols) {
+      charecters += "!@#$%^&*(){}[];'/><,.";
+    }
 
     let newPassword = "";
 
@@ -89,6 +131,38 @@ const App = () => {
             >
               Copy
             </button>
+          </div>
+
+          {/* Uppercase */}
+          <div className="flex flex-col">
+            <Checkbox
+              label="Uppercase"
+              onChange={setIsUppercase}
+            />
+          </div>
+
+          {/* Lowercase */}
+          <div className="flex flex-col">
+            <Checkbox
+              label="Lowercase"
+              onChange={setIsLowercase}
+            />
+          </div>
+
+          {/* Numbers */}
+          <div className="flex flex-col">
+            <Checkbox
+              label="Numbers"
+              onChange={setIsNumbers}
+            />
+          </div>
+
+          {/* Symbols */}
+          <div className="flex flex-col">
+            <Checkbox
+              label="Symbols"
+              onChange={setIsSymbols}
+            />
           </div>
 
         </div>
