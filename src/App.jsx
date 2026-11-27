@@ -1,9 +1,9 @@
 import { useState } from "react";
-import { toast,Bounce } from "react-toastify";
+import { toast, Bounce } from "react-toastify";
 
 const App = () => {
-  const [ password, setPassword ] = useState("");
-  const [ item, setItem ] = useState(6);
+  const [password, setPassword] = useState("");
+  const [item, setItem] = useState(6);
 
   const generatePassword = () => {
 
@@ -19,9 +19,20 @@ const App = () => {
     }
 
     setPassword(newPassword);
+    toast.success('Password Generated!', {
+      position: "top-right",
+      autoClose: 5000,
+      hideProgressBar: false,
+      closeOnClick: false,
+      pauseOnHover: true,
+      draggable: true,
+      progress: undefined,
+      theme: "light",
+      transition: Bounce,
+    });
   };
 
-  const addItem = (i)=>{
+  const addItem = (i) => {
     setItem(i);
   };
 
