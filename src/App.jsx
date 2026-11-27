@@ -6,22 +6,49 @@ const Checkbox = ({ label, onChange }) => {
 
   const handleChange = (e) => {
     const checked = e.target.checked;
-
     setIsChecked(checked);
-    onChange(checked);
+    onChange?.(checked);
   };
 
   return (
-    <div className="checkbox-wrapper">
-      <label>
-        <input
-          type="checkbox"
-          checked={isChecked}
-          onChange={handleChange}
-        />
-        <span>{label}</span>
-      </label>
-    </div>
+    <label className="flex items-center gap-3 cursor-pointer select-none">
+      <input
+        type="checkbox"
+        checked={isChecked}
+        onChange={handleChange}
+        className="peer sr-only"
+      />
+
+      <span
+        className="flex h-5 w-5 items-center justify-center rounded border-2
+        border-gray-400 transition-all duration-200
+        peer-checked:border-emerald-700
+        peer-checked:bg-emerald-700
+        peer-focus-visible:ring-2
+        peer-focus-visible:ring-emerald-500
+        peer-focus-visible:ring-offset-2"
+      >
+        {isChecked && (
+          <svg
+            className="h-3.5 w-3.5 text-white"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            strokeWidth="3"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              d="M5 13l4 4L19 7"
+            />
+          </svg>
+        )}
+      </span>
+
+      <span className="text-sm font-medium text-gray-700">
+        {label}
+      </span>
+    </label>
   );
 };
 
@@ -99,6 +126,41 @@ const App = () => {
         <div className="flex flex-col justify-center items-center px-14 py-8 bg-amber-50 rounded-md">
 
           <p className="text-2xl font-bold py-4">Password Generator</p>
+
+          <div className="flex flex-row gap-4">
+            {/* Uppercase */}
+            <div className="p-2">
+              <Checkbox
+                label="Uppercase"
+                onChange={setIsUppercase}
+              />
+            </div>
+
+            {/* Lowercase */}
+            <div className="p-2">
+              <Checkbox
+                label="Lowercase"
+                onChange={setIsLowercase}
+              />
+            </div>
+
+            {/* Numbers */}
+            <div className="p-2">
+              <Checkbox
+                label="Numbers"
+                onChange={setIsNumbers}
+              />
+            </div>
+
+            {/* Symbols */}
+            <div className="p-2">
+              <Checkbox
+                label="Symbols"
+                onChange={setIsSymbols}
+              />
+            </div>
+          </div>
+
           <div className="flex flex-col text-base">
             <input
               type="number"
@@ -127,42 +189,10 @@ const App = () => {
 
             <button
               onClick={copyPassword}
-              className="p-2 m-2 bg-green-700 text-white rounded-md hover:bg-green-800"
+              className="p-2 m-2 bg-emerald-700 text-white rounded-md hover:bg-emerald-800"
             >
               Copy
             </button>
-          </div>
-
-          {/* Uppercase */}
-          <div className="flex flex-col">
-            <Checkbox
-              label="Uppercase"
-              onChange={setIsUppercase}
-            />
-          </div>
-
-          {/* Lowercase */}
-          <div className="flex flex-col">
-            <Checkbox
-              label="Lowercase"
-              onChange={setIsLowercase}
-            />
-          </div>
-
-          {/* Numbers */}
-          <div className="flex flex-col">
-            <Checkbox
-              label="Numbers"
-              onChange={setIsNumbers}
-            />
-          </div>
-
-          {/* Symbols */}
-          <div className="flex flex-col">
-            <Checkbox
-              label="Symbols"
-              onChange={setIsSymbols}
-            />
           </div>
 
         </div>
