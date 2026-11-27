@@ -1,6 +1,12 @@
 import { useState } from "react";
 import { toast, Bounce } from "react-toastify";
 
+const getStrength = (length) => {
+  if (length < 6) return { label: "*Weak", color: "text-rose-600/90" };
+  if (length >= 6 && length < 10) return { label: "*Average", color: "text-amber-600" };
+  return { label: "*Strong", color: "text-emerald-800/90" };
+};
+
 const Checkbox = ({ label, onChange }) => {
   const [isChecked, setIsChecked] = useState(true);
 
@@ -59,6 +65,8 @@ const App = () => {
   const [isLowercase, setIsLowercase] = useState(true);
   const [isNumbers, setIsNumbers] = useState(true);
   const [isSymbols, setIsSymbols] = useState(true);
+
+  const strength = getStrength(item);
 
   const generatePassword = () => {
 
@@ -123,7 +131,7 @@ const App = () => {
   return (
     <>
       <div className="flex justify-center items-center w-full min-h-screen bg-pink-50">
-        <div className="flex flex-col justify-center items-center px-14 py-8 bg-amber-50 rounded-md shadow-md">
+        <div className="flex flex-col justify-center items-center px-14 py-8 bg-amber-50/70 rounded-md shadow-md">
 
           <p className="text-2xl font-bold py-4">Password Generator</p>
 
@@ -164,19 +172,22 @@ const App = () => {
           <div className="flex flex-col text-base">
             <input
               type="number"
-              className="bg-white m-2 p-2 rounded-md border border-gray-500/30 shadow-sm"
-              placeholder="8"
+              className="bg-white m-2 p-2 w-80 rounded-md border border-gray-500/30 shadow-sm"
+              placeholder=""
               value={item}
               onChange={(i) => addItem(i.target.value)}
             />
 
-            <input
-              type="text"
-              className="bg-white m-2 p-2 rounded-md border border-gray-500/30 shadow-sm"
-              placeholder="Generate password"
-              value={password}
-              readOnly
-            />
+            <div className="flex flex-col">
+              <input
+                type="text"
+                className="bg-white m-2 p-2 w-80 rounded-md border border-gray-500/30 shadow-sm"
+                placeholder="Generate password"
+                value={password}
+                readOnly
+              />
+              <p className={`flex justify-end pr-2 text-sm font-bold ${strength.color}`}>{strength.label}</p>
+            </div>
           </div>
 
           <div className="flex flex-row text-base">
