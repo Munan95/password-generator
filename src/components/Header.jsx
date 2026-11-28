@@ -19,7 +19,7 @@ const moreLinks = [
 ];
 
 const desktopLink = ({ isActive }) =>
-  `px-3 py-2 text-sm font-medium transition-colors ${
+  `px-3 py-2 text-sm font-semibold transition-colors ${
     isActive ? "text-emerald-600" : "text-gray-700 hover:text-emerald-600"
   }`;
 
@@ -102,7 +102,7 @@ const Header = () => {
               aria-expanded={moreOpen}
               aria-haspopup="true"
               onClick={() => setMoreOpen((o) => !o)}
-              className={`flex items-center gap-1 px-3 py-2 text-sm font-medium transition-colors ${
+              className={`flex items-center gap-1 px-3 py-2 text-sm font-semibold transition-colors ${
                 moreOpen ? "text-emerald-600" : "text-gray-700 hover:text-emerald-600"
               }`}
             >
@@ -116,7 +116,7 @@ const Header = () => {
                     <NavLink
                       to={to}
                       className={({ isActive }) =>
-                        `block px-4 py-2 text-sm ${
+                        `block px-4 py-2 text-sm font-semibold ${
                           isActive
                             ? "bg-emerald-50 text-emerald-600"
                             : "text-gray-700 hover:bg-gray-50 hover:text-emerald-600"
