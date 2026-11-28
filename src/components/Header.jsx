@@ -83,7 +83,7 @@ const Header = () => {
         isScrolled || mobileOpen ? "bg-white shadow-md border border-gray-200" : "bg-transparent"
       }`}
     >
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-14 lg:px-8">
+      <div className="mx-auto flex h-18 max-w-7xl items-center justify-between px-4 sm:px-14 lg:px-8">
         <Link to="/" className="text-2xl font-bold text-emerald-600">
           FastlocK
         </Link>
