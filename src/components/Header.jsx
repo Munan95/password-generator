@@ -84,8 +84,9 @@ const Header = () => {
       }`}
     >
       <div className="mx-auto flex h-18 max-w-7xl items-center justify-between px-4 sm:px-14 lg:px-8">
-        <Link to="/" className="text-2xl font-bold text-emerald-600">
-          FastlocK
+        <Link to="/" className="flex flex-row gap-1 items-center">
+          <img className="h-6 w-6" src="/lock.png" alt="Logo" /> 
+          <p className="text-2xl font-bold">FastlocK</p>
         </Link>
 
         {/* Desktop nav */}
