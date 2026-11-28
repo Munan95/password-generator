@@ -134,13 +134,17 @@ const HomePage = () => {
       <Header />
 
       <div className="flex justify-center items-center w-full min-h-screen bg-black/10">
-        <div className="flex flex-col justify-center items-center mt-12 px-65 py-28 bg-white/90 rounded-md">
+        <div className="flex flex-col justify-center items-center mt-10 px-45 py-15 bg-white/90 rounded-md">
 
-          <p className="text-2xl font-bold py-4">Password Generator</p>
+          <p className="text-4xl font-bold py-3">Free Random Password Generator</p>
+          <div className="flex flex-col justify-center items-center text-sm md:text-base text-gray-700 pb-6">
+              <p>Generate a unique, multi-character, strong password for free. This type of password will help protect</p>
+              <p>your online accounts and stay safe.</p>
+          </div>
 
-          <div className="flex flex-row gap-4">
+          <div className="flex flex-row">
             {/* Uppercase */}
-            <div className="p-2">
+            <div className="p-1">
               <Checkbox
                 label="Uppercase"
                 onChange={setIsUppercase}
@@ -148,7 +152,7 @@ const HomePage = () => {
             </div>
 
             {/* Lowercase */}
-            <div className="p-2">
+            <div className="p-1">
               <Checkbox
                 label="Lowercase"
                 onChange={setIsLowercase}
@@ -156,7 +160,7 @@ const HomePage = () => {
             </div>
 
             {/* Numbers */}
-            <div className="p-2">
+            <div className="p-1">
               <Checkbox
                 label="Numbers"
                 onChange={setIsNumbers}
@@ -164,7 +168,7 @@ const HomePage = () => {
             </div>
 
             {/* Symbols */}
-            <div className="p-2">
+            <div className="p-1">
               <Checkbox
                 label="Symbols"
                 onChange={setIsSymbols}
