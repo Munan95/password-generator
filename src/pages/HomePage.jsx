@@ -132,8 +132,8 @@ const HomePage = () => {
   return (
     <>
       <Header />
-      <div className="flex justify-center items-center w-full min-h-screen bg-pink-50">
-        <div className="flex flex-col justify-center items-center px-14 py-8 bg-amber-50/70 rounded-md shadow-md">
+      <div className="flex justify-center items-center w-full min-h-screen bg-sky-50">
+        <div className="flex flex-col justify-center items-center px-14 py-8 bg-white rounded-md shadow-md">
 
           <p className="text-2xl font-bold py-4">Password Generator</p>
 
